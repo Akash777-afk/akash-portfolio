@@ -14,7 +14,7 @@ export const profile = {
   email: 'akashg07199@gmail.com',
   siteTitle: 'Akash Ganapathy — UI/UX Designer & Frontend Developer',
   description:
-    'UI/UX designer and frontend developer in Chennai, India. Enterprise interface design, Figma prototyping and Angular / React implementation — plus BreakFit, an IoT monitoring dashboard and the Validate case study.',
+    'UI/UX designer and frontend developer in Chennai, India. Enterprise interface design, Figma prototyping and Angular / React implementation — featuring AIDEN, a mental wellness app, an IoT monitoring dashboard, the Validate case study and BreakFit.',
   intro:
     'I design interfaces for complex products and build them in Angular and React — analytical thinking, user-centred design and frontend execution in one workflow.',
   /** The pitch under the name on the home page (the résumé page keeps the shorter `intro`). */

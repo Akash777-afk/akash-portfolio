@@ -13,7 +13,7 @@ const COMPOSITIONS: Record<OtherProject['slug'], (p: { href: string; hint: strin
 }
 
 /**
- * Other projects: UX case studies presented more compactly than the three main projects — two cards side by side,
+ * Other projects: UX case studies presented more compactly than the four main projects — two cards side by side,
  * each with a smaller 3D composition built from the case study's own slides. Everything opens the Behance case study.
  */
 export function OtherProjects() {

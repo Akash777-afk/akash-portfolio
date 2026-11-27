@@ -7,7 +7,8 @@ import { Reveal } from '../ui/Reveal'
 import { BreakfitComposition, IotComposition, ValidateComposition } from './Compositions'
 import styles from './ProjectSection.module.css'
 
-const COMPOSITIONS: Record<Project['slug'], (p: { href: string; hint: string }) => ReactElement> = {
+// AIDEN is not listed: it has its own showcase section (AidenShowcase).
+const COMPOSITIONS: Partial<Record<Project['slug'], (p: { href: string; hint: string }) => ReactElement>> = {
   breakfit: BreakfitComposition,
   iot: IotComposition,
   validate: ValidateComposition,
@@ -16,6 +17,7 @@ const COMPOSITIONS: Record<Project['slug'], (p: { href: string; hint: string }) 
 export function ProjectSection({ project, flip }: { project: Project; flip: boolean }) {
   const primary = primaryLink(project)
   const Composition = COMPOSITIONS[project.slug]
+  if (!Composition) return null
   const titleId = `${project.slug}-title`
   const hint = project.primary === 'live' ? `Open ${project.live!.label.toLowerCase()}` : 'Open case study'
 

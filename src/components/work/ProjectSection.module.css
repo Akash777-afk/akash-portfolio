@@ -15,7 +15,7 @@
   line-height: 0.8;
   letter-spacing: -0.06em;
   color: var(--ink-3);
-  opacity: 0.55;
+  opacity: 0.28; /* a watermark — it sits behind the devices, so it must never compete with the screenshots */
   user-select: none;
   pointer-events: none;
 }
@@ -193,8 +193,15 @@
     gap: var(--space-8);
   }
 
+  /* the text card is taller than the composition: keep the devices in view, beside whatever is being read */
+  .inner {
+    align-items: start;
+  }
+
   .visual {
     order: 0;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-7));
   }
 
   .section[data-flip='true'] .text {

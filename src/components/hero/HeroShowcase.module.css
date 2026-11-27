@@ -1,0 +1,87 @@
+.showcase {
+  position: relative;
+  width: 100%;
+}
+
+/* controlled lime halo behind the centre phone */
+.halo {
+  position: absolute;
+  inset: -8% -10% 0;
+  background:
+    radial-gradient(38% 44% at 50% 44%, rgba(197, 255, 39, 0.16), transparent 72%),
+    radial-gradient(30% 12% at 50% 92%, rgba(0, 0, 0, 0.6), transparent 70%);
+  pointer-events: none;
+}
+
+.enter {
+  position: relative;
+}
+
+/* one label under the composition: what it is, and what the work spans */
+.caption {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.caption b {
+  padding: 0.25em 0.65em;
+  border-radius: var(--r-pill);
+  background: var(--lime-500);
+  color: var(--lime-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.caption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.caption i {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--lime-500);
+  box-shadow: 0 0 10px var(--lime-a32);
+}
+
+.join {
+  color: var(--text-3);
+}
+
+/* ---- motion: a staged entrance; the Scene adds its own pointer tilt ------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 1.2s var(--ease-out) 0.3s both;
+  }
+
+  .caption {
+    animation: fade 0.8s var(--ease-out) 1.2s both;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(5%) scale(0.96);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

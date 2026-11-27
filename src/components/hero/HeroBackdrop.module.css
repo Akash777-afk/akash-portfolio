@@ -188,3 +188,8 @@
     opacity: 1;
   }
 }
+
+/* the product showcase now sits over the monogram: keep the AG as a faint watermark behind the devices */
+.backdrop .monogram {
+  opacity: 0.32;
+}

@@ -1,7 +1,7 @@
 import assetManifest from './assets.generated.json'
 
 /**
- * The portfolio's three main projects (and, further down, `otherProjects`).
+ * The portfolio's four main projects (and, further down, `otherProjects`).
  *
  * Three destinations are kept distinct everywhere:
  *   1. the portfolio's own presentation of the project (the 3D device composition),
@@ -19,7 +19,7 @@ export interface ProjectLink {
 }
 
 export interface Project {
-  slug: 'breakfit' | 'iot' | 'validate'
+  slug: 'aiden' | 'iot' | 'validate' | 'breakfit'
   index: string
   title: string
   shortTitle: string
@@ -37,24 +37,30 @@ export interface Project {
   primary: 'live' | 'caseStudy'
 }
 
+/**
+ * Order is deliberate and fixed: AIDEN (the flagship, shown as its own immersive section), IoT, Validate, BreakFit —
+ * then the other projects.
+ */
 export const projects: Project[] = [
   {
-    slug: 'breakfit',
+    slug: 'aiden',
     index: '01',
-    title: 'BreakFit — Smart Breakfast Solutions',
-    shortTitle: 'BreakFit',
-    kicker: 'Consumer app · mobile-first',
-    summary: 'A breakfast app that makes the daily order a few taps: browse, customise, schedule, subscribe and pay — with a health tracker and dietician insight.',
+    title: 'A better connection with yourself.',
+    shortTitle: 'AIDEN',
+    kicker: 'Mental wellness platform',
+    summary:
+      'A mobile-first wellness platform that helps people understand their emotions, build healthier routines and access meaningful support — with AI and human care, in one place.',
     status: 'Live application',
-    problem: 'Breakfast gets skipped when choosing and ordering takes too long. BreakFit shortens the path from hunger to a scheduled order.',
-    role: 'UI/UX design and frontend development — from wireframes to the deployed app.',
-    stack: ['React 18', 'TypeScript', 'Vite', 'CSS Modules'],
+    note: 'AI replies are labelled demo responses, professionals are fictional samples, and calls, bookings and payments are simulated.',
+    problem: 'When your mind feels overwhelmed, support is scattered across apps. AIDEN brings check-ins, an AI companion, calming tools and human help into one calm space.',
+    role: 'Product thinking, UX and UI design, and development of the app — React frontend, FastAPI and MySQL backend — plus the product demo film.',
+    stack: ['React', 'FastAPI', 'MySQL'],
     facts: [
-      { value: '39', label: 'dishes across salads, beverages and millets' },
-      { value: '0', label: 'axe-core accessibility violations' },
+      { value: '3', label: 'AI companion modes: Personal, General, Guided' },
+      { value: '4', label: 'calm-play games in Pause' },
     ],
-    live: { href: 'https://breakfast-app-one.vercel.app/#/', label: 'Live app' },
-    caseStudy: { href: 'https://www.behance.net/gallery/239959937/BreakFit-Smart-Breakfast-Solutions', label: 'Case study' },
+    live: { href: 'https://aiden-lilac.vercel.app/', label: 'Live app' },
+    // Case study: none published yet. Add { href, label: 'Case study' } here and the button appears automatically.
     primary: 'live',
   },
   {
@@ -100,10 +106,29 @@ export const projects: Project[] = [
     },
     primary: 'caseStudy',
   },
+  {
+    slug: 'breakfit',
+    index: '04',
+    title: 'BreakFit — Smart Breakfast Solutions',
+    shortTitle: 'BreakFit',
+    kicker: 'Consumer app · mobile-first',
+    summary: 'A breakfast app that makes the daily order a few taps: browse, customise, schedule, subscribe and pay — with a health tracker and dietician insight.',
+    status: 'Live application',
+    problem: 'Breakfast gets skipped when choosing and ordering takes too long. BreakFit shortens the path from hunger to a scheduled order.',
+    role: 'UI/UX design and frontend development — from wireframes to the deployed app.',
+    stack: ['React 18', 'TypeScript', 'Vite', 'CSS Modules'],
+    facts: [
+      { value: '39', label: 'dishes across salads, beverages and millets' },
+      { value: '0', label: 'axe-core accessibility violations' },
+    ],
+    live: { href: 'https://breakfast-app-one.vercel.app/#/', label: 'Live app' },
+    caseStudy: { href: 'https://www.behance.net/gallery/239959937/BreakFit-Smart-Breakfast-Solutions', label: 'Case study' },
+    primary: 'live',
+  },
 ]
 
 /**
- * Other projects: UX case studies shown more compactly below the three main projects. Each one has a case study
+ * Other projects: UX case studies shown more compactly below the four main projects. Each one has a case study
  * only (no live app), so the title, the composition and the button all open the case study.
  */
 export interface OtherProject {

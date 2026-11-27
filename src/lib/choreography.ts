@@ -33,6 +33,7 @@ export function useChoreography() {
       const hero = document.getElementById('hero')
       if (hero) {
         gsap.to('[data-hero-content]', { yPercent: wide ? -8 : -4, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: true } })
+        gsap.to('[data-hero-devices]', { yPercent: wide ? -10 : -4, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
         gsap.to('[data-hero-visual]', { opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '55% top', end: 'bottom top', scrub: true } })
       }
 
@@ -51,22 +52,23 @@ export function useChoreography() {
         const stage = q('[data-stage]', section)[0]
         if (!rig || !stage) return
 
-        // entrance: the composition swings in from depth
+        // entrance: the composition swings in from depth — gently, and settled while the section is still low on the
+        // screen, so the screenshots are never seen faded or warped for long
         gsap.fromTo(
           rig,
-          { rotationY: dir * (wide ? 30 : 12), rotationX: wide ? 14 : 6, yPercent: wide ? 16 : 8, z: wide ? -260 : -100 },
-          { rotationY: 0, rotationX: 0, yPercent: 0, z: 0, ease: 'power2.out', scrollTrigger: { trigger: section, start: 'top 88%', end: 'top 38%', scrub: 0.8 } },
+          { rotationY: dir * (wide ? 14 : 6), rotationX: wide ? 6 : 3, yPercent: wide ? 8 : 4, z: wide ? -120 : -50 },
+          { rotationY: 0, rotationX: 0, yPercent: 0, z: 0, ease: 'power2.out', scrollTrigger: { trigger: section, start: 'top 95%', end: 'top 60%', scrub: 0.6 } },
         )
-        gsap.fromTo(stage, { opacity: 0.1 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: section, start: 'top 90%', end: 'top 55%', scrub: true } })
+        gsap.fromTo(stage, { opacity: 0.45 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: section, start: 'top 95%', end: 'top 70%', scrub: true } })
 
-        // exit: turn away slightly and sink back as the next section approaches
+        // exit: a slight turn as the section leaves the top of the screen
         gsap.to(rig, {
-          rotationY: dir * -(wide ? 9 : 4),
-          yPercent: wide ? -8 : -4,
-          z: -70,
+          rotationY: dir * -(wide ? 5 : 2),
+          yPercent: wide ? -4 : -2,
+          z: -40,
           ease: 'none',
           immediateRender: false,
-          scrollTrigger: { trigger: section, start: 'center 28%', end: 'bottom top', scrub: 0.8 },
+          scrollTrigger: { trigger: section, start: 'bottom 60%', end: 'bottom top', scrub: 0.8 },
         })
 
         // parallax: layers drift at different speeds (wide screens only — keeps phones light)
@@ -85,7 +87,7 @@ export function useChoreography() {
       const last = q('[data-project]').slice(-1)[0]
       if (about && last) {
         gsap.to(q('[data-rig]', last)[0], { scale: wide ? 0.9 : 0.96, opacity: 1, ease: 'none', immediateRender: false, scrollTrigger: { trigger: about, start: 'top bottom', end: 'top 25%', scrub: true } })
-        gsap.to(q('[data-stage]', last)[0], { opacity: 0.25, ease: 'none', immediateRender: false, scrollTrigger: { trigger: about, start: 'top 85%', end: 'top 30%', scrub: true } })
+        gsap.to(q('[data-stage]', last)[0], { opacity: 0.6, ease: 'none', immediateRender: false, scrollTrigger: { trigger: about, start: 'top 85%', end: 'top 30%', scrub: true } })
       }
       const wipe = q('[data-wipe]')[0]
       if (wipe) {
@@ -114,8 +116,10 @@ export function useChoreography() {
       q('[data-fly]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: wide ? 80 : 36, z: wide ? -200 : -80, rotationX: wide ? 16 : 7, transformPerspective: 1200, transformOrigin: '50% 100%' },
-          { opacity: 1, y: 0, z: 0, rotationX: 0, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 94%', end: 'top 58%', scrub: 0.7 } },
+          // a short, light lift: fully visible by the time the block's top is 75% down the screen, so tall cards are never
+          // read while still faded or tilted
+          { opacity: 0.25, y: wide ? 48 : 24, z: wide ? -90 : -40, rotationX: wide ? 7 : 4, transformPerspective: 1200, transformOrigin: '50% 100%' },
+          { opacity: 1, y: 0, z: 0, rotationX: 0, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 75%', scrub: 0.5 } },
         )
       })
       if (wide) {

@@ -13,6 +13,9 @@ const RAW =
 
 const SOURCE = require('path').join(__dirname, '..', 'assets', 'source').replace(/\\/g, '/') // screenshots supplied by the author, kept in the repo
 
+// AIDEN — the author's own screenshots of the AIDEN app (github.com/Akash777-afk/Aiden, screenshots/ folder)
+const AIDEN = process.env.PF_AIDEN || 'C:/Users/AKASH GANAPATHY/OneDrive/Desktop/AIDEN/screenshots'
+
 const WIDE = [1920, 960] // desktop screens
 const PHONE = [780, 390] // mobile screens
 
@@ -20,6 +23,17 @@ module.exports = {
   CHROME: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   RAW,
   images: [
+    // AIDEN — real app screens (390 px viewport at 2×, and the 1920 px desktop layout). The demo video and its poster
+    // are encoded separately with ffmpeg: see scripts/build-video.js.
+    { slug: 'aiden', key: 'home', src: `${AIDEN}/live_home_390.png`, widths: PHONE },
+    { slug: 'aiden', key: 'checkin', src: `${AIDEN}/flow_home_checkin_390.png`, widths: PHONE },
+    { slug: 'aiden', key: 'tac', src: `${AIDEN}/flow_tac_map_390.png`, widths: PHONE },
+    { slug: 'aiden', key: 'sleep', src: `${AIDEN}/live_sleep_390.png`, widths: PHONE },
+    { slug: 'aiden', key: 'lines', src: `${AIDEN}/live_lines_390.png`, widths: PHONE },
+    { slug: 'aiden', key: 'session', src: `${AIDEN}/flow_session_390.png`, widths: PHONE },
+    { slug: 'aiden', key: 'web-home', src: `${AIDEN}/w_home_1920.png`, widths: WIDE },
+    { slug: 'aiden', key: 'web-ai', src: `${AIDEN}/w_ai_1920.png`, widths: WIDE },
+
     // BreakFit — captured from the live deployment (see capture-screens.js)
     { slug: 'breakfit', key: 'home', src: `${RAW}/live/bf-home.png`, widths: PHONE },
     { slug: 'breakfit', key: 'dish', src: `${RAW}/live/bf-dish.png`, widths: PHONE },

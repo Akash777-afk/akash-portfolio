@@ -9,6 +9,7 @@
     "start": "next start -p 3100",
     "typecheck": "tsc --noEmit",
     "assets": "node scripts/build-assets.js",
+    "video": "node scripts/build-video.js",
     "capture": "node scripts/capture-screens.js",
     "resume": "node scripts/build-resume.js",
     "check:links": "node scripts/check-links.js"

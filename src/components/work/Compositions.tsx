@@ -29,8 +29,8 @@ export function BreakfitComposition({ href, hint }: CompositionProps) {
 /** IoT: a large floating browser frame with layered, real analytics panels lifted off the screen. */
 export function IotComposition({ href, hint }: CompositionProps) {
   return (
-    <Scene aspect={1.42} label="IoT monitoring dashboard in a browser window with floating analytics panels" href={href} hint={hint}>
-      <Slot x={11} y={6} w={80} depth={-0.1} pose="rotateY(-15deg) rotateX(6deg) rotateZ(-1deg)" z={1}>
+    <Scene aspect={1.46} label="IoT monitoring dashboard in a browser window with floating analytics panels" href={href} hint={hint}>
+      <Slot x={7} y={8} w={86} depth={-0.1} pose="rotateY(-10deg) rotateX(4deg)" z={1}>
         {(v) => (
           <BrowserDevice
             style={v}
@@ -42,14 +42,12 @@ export function IotComposition({ href, hint }: CompositionProps) {
           />
         )}
       </Slot>
-      <Slot x={-2} y={44} w={36} depth={0.55} pose="translateZ(130px) rotateY(-16deg) rotateX(4deg)" z={3}>
+      {/* two real panels lifted off the edges — they frame the dashboard instead of covering it */}
+      <Slot x={-1} y={47} w={32} depth={0.55} pose="translateZ(90px) rotateY(-10deg) rotateX(3deg)" z={3}>
         {(v) => <FloatingPanel style={v} image={img('iot', 'panel-status')} tag="Device status" />}
       </Slot>
-      <Slot x={66} y={0} w={32} depth={0.7} pose="translateZ(110px) rotateY(-20deg) rotateX(4deg)" z={3}>
+      <Slot x={71} y={0} w={28} depth={0.7} pose="translateZ(80px) rotateY(-12deg) rotateX(3deg)" z={3}>
         {(v) => <FloatingPanel style={v} image={img('iot', 'panel-posture')} tag="Security posture" />}
-      </Slot>
-      <Slot x={36} y={66} w={54} depth={0.35} pose="translateZ(150px) rotateY(-12deg) rotateX(4deg)" z={4}>
-        {(v) => <FloatingPanel style={v} image={img('iot', 'panel-kpi')} tag="Fleet KPIs" />}
       </Slot>
     </Scene>
   )

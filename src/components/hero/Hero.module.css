@@ -12,27 +12,57 @@
    No card: the type sits straight on the page. The block is anchored a fixed distance below the nav (not re-centred), so
    when the web fonts swap in and a line re-wraps, it only grows downward and nothing jumps. It is its own size
    container, so the name is fitted to the column (cqw) rather than to the viewport. */
-.content {
+/* Two columns from 1024 px: copy on the left, the product showcase on the right. Below that they stack. */
+.layout {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: clamp(var(--space-4), 4.5svh, 4rem) auto var(--space-8);
+}
+
+.content {
+  position: relative;
   container-type: inline-size;
   display: grid;
   justify-items: start;
   gap: var(--space-5);
-  width: 100%;
-  max-width: var(--maxw);
-  margin: clamp(var(--space-4), 4.5svh, 4rem) auto var(--space-6);
+  min-width: 0;
+}
+
+.visual {
+  position: relative;
+  width: min(100%, 40rem);
+  justify-self: center;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    gap: clamp(var(--space-6), 4vw, var(--space-9));
+    margin-bottom: var(--space-7);
+  }
+
+  .visual {
+    width: 100%;
+    max-width: 44rem;
+  }
 }
 
 /* GANAPATHY is nine wide capitals ≈ 8.1em: 11.7cqw keeps it inside the column at every width; the svh term stops the two
-   lines from outgrowing a short screen */
+   lines from outgrowing a short screen. Fitted to the left column, the name stays prominent without taking the viewport. */
 .content .name {
   font-size: clamp(2rem, 8.4vw, var(--fs-hero));
 }
 
 @supports (width: 1cqw) {
   .content .name {
-    font-size: min(10rem, 11.7cqw, 18svh);
+    font-size: min(7.25rem, 11.7cqw, 15svh);
   }
 }
 
@@ -109,6 +139,9 @@
 @media (max-width: 559px) {
   .content {
     gap: var(--space-4);
+  }
+
+  .layout {
     margin-top: var(--space-5);
   }
 
@@ -125,6 +158,9 @@
 @media (min-width: 700px) and (max-height: 760px) {
   .content {
     gap: var(--space-4);
+  }
+
+  .layout {
     margin-top: var(--space-4);
   }
 
