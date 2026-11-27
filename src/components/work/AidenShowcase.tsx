@@ -3,6 +3,7 @@ import { useRef, type CSSProperties, type ReactNode, type RefObject } from 'reac
 import { img, type Project } from '../../content/projects'
 import { PhoneDevice } from '../devices/PhoneDevice'
 import { AutoplayVideo } from '../media/AutoplayVideo'
+import { VideoDialog } from '../media/VideoDialog'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
 import styles from './AidenShowcase.module.css'
@@ -138,6 +139,12 @@ export function AidenShowcase({ project }: { project: Project }) {
                   <span className={styles.host}>{host}</span>
                 </div>
               )}
+              <VideoDialog
+                src="/work/aiden/demo-720.mp4"
+                poster="/work/aiden/demo-poster.webp"
+                buttonLabel="Demo video"
+                title="AIDEN product demo video"
+              />
               {project.caseStudy && (
                 <Button href={project.caseStudy.href} variant="ghost" size="lg" arrow>
                   {project.caseStudy.label}
